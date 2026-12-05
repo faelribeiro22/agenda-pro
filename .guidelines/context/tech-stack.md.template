@@ -7,15 +7,16 @@ Este documento diferencia decisões já definidas de tecnologias ainda pendentes
 - Linguagem: TypeScript nos aplicativos.
 - API: NestJS.
 - Banco: PostgreSQL, schema compartilhado e RLS nas tabelas tenant-scoped.
+- ORM e migrações: Drizzle ORM e Drizzle Kit na API.
 - Autenticação: Better Auth, integrado à API e ao PostgreSQL.
 - Pacotes: pnpm.
-- Execução, build e validação: Vite+ (`vp`), após confirmar a versão e os comandos disponíveis.
-- Frontends: aplicações web para admin, tenants e landing; a estrutura final deve ser confirmada ao inspecionar o projeto.
+- Execução, build e validação: Vite+ (`vp`), versão 1.9.0 neste workspace.
+- Testes frontend: Vitest e Testing Library para unitários; Playwright para e2e.
+- Frontends: React com Vite para web; admin e landing são pontos de extensão documentados.
 
 ## A decidir ou confirmar antes da implementação
 
-- ORM ou abordagem de acesso SQL e biblioteca de migrações.
-- Versões exatas de Node.js, pnpm, Vite+ e dependências.
+- Versões exatas de Node.js, pnpm e dependências; o lockfile fixa as resoluções deste workspace.
 - Bibliotecas de UI, roteamento, estado, validação e documentação OpenAPI.
 - Hospedagem, CI/CD, observabilidade, logging e gestão de segredos.
 - Estratégia de domínios/subdomínios e seleção de tenant.

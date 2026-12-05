@@ -1,0 +1,20 @@
+{
+  "name": "agenda-pro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp run web#dev",
+    "check": "vp check",
+    "test": "vp run -r test",
+    "build": "vp run -r build"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "typescript": "^5.8.3",
+    "vite-plus": "^1.9.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

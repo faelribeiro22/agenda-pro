@@ -1,10 +1,12 @@
 # Índice de contexto
 
 ## Fonte principal
+
 - `project-context.md`: visão do produto, apps, domínio, segurança e processo incremental.
 - `tech-stack.md.template`: tecnologias definidas, pendentes e política de ferramentas.
 
 ## Regras e execução
+
 - `../rules/architecture-rules.md.template`: limites de dependência, tenancy, auth e dados.
 - `../rules/global-rules.md.template`: padrões gerais e segurança.
 - `../rules/CHECKLISTS.md.template`: revisão por tipo de alteração.
@@ -12,6 +14,7 @@
 - `../workflows/COMMAND_PATTERNS.md.template`: uso de pnpm e Vite+.
 
 ## Agentes e modelos
+
 - `../agents/architect.md.template`: mudanças arquiteturais.
 - `../agents/backend-engineer.md.template`: API e dados.
 - `../agents/frontend-engineer.md.template`: interfaces.

@@ -1,0 +1,32 @@
+{
+  "name": "@agenda-pro/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp exec nest start -- --watch",
+    "build": "vp exec nest build",
+    "test": "vp exec vitest run",
+    "db:generate": "vp exec drizzle-kit generate",
+    "db:migrate": "vp exec drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "better-auth": "^1.2.0",
+    "drizzle-orm": "^0.44.0",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.0",
+    "drizzle-kit": "^0.31.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.0"
+  }
+}

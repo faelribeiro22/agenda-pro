@@ -30,6 +30,18 @@ Leia [PROJECT_GUIDE.md](PROJECT_GUIDE.md) e o contexto em `.guidelines/context/p
 
 Ao concluir uma implementação, revise o diff e registre as mudanças em um commit pequeno e focado, seguindo Conventional Commits (`tipo(escopo): descrição`, por exemplo `feat(agenda): adiciona consulta de disponibilidade`). Use um tipo adequado (`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`), descreva a mudança no imperativo e evite commits que misturem assuntos. Confira os arquivos staged antes de confirmar; não inclua segredos ou alterações preexistentes sem relação com a tarefa.
 
-## Estado atual
+## Monorepo inicial
 
-A estrutura do monorepo e os aplicativos ainda precisam ser implementados. Consulte `.guidelines/context/tech-stack.md` para escolhas confirmadas e pendentes e registre decisões arquiteturais relevantes em ADRs.
+O workspace usa pnpm para dependências e Vite+ (`vp`) para dev, build, checks e testes. A API NestJS está em `apps/api`; a primeira interface está em `apps/web`; `apps/admin` e `apps/landing` são pontos de extensão documentados. `packages/contracts` contém contratos neutros compartilháveis.
+
+Drizzle ORM e Drizzle Kit estão definidos para persistência e migrações PostgreSQL na API. O schema ainda está vazio. Toda tabela tenant-scoped deverá implementar `tenant_id` e RLS, com contexto de tenant definido com segurança na transação antes de adicionar acesso real a dados.
+
+### Comandos
+
+- `pnpm install` instala o workspace.
+- `vp run web#dev` inicia a interface de tenants.
+- `vp run -r build` compila os pacotes com script de build.
+- `vp run web#test` executa os testes unitários da interface.
+- `vp run web#test:e2e` executa Playwright com o servidor Vite local.
+
+O Playwright pode precisar que os navegadores sejam instalados no ambiente de desenvolvimento antes da primeira execução.

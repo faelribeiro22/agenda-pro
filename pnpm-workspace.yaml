@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalogMode: prefer
+
+allowBuilds:
+  esbuild: true
