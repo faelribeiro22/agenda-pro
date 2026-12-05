@@ -15,11 +15,11 @@
 
 ## Agentes e modelos
 
-- `../agents/architect.md.template`: mudanças arquiteturais.
-- `../agents/backend-engineer.md.template`: API e dados.
-- `../agents/frontend-engineer.md.template`: interfaces.
-- `../agents/design-system-engineer.md.template`: padrões de UI.
-- `../agents/orchestrator.md.template`: coordenação.
+- `../agents/architect.md`: mudanças arquiteturais.
+- `../agents/backend-engineer.md`: API e dados.
+- `../agents/frontend-engineer.md`: interfaces.
+- `../agents/design-system-engineer.md`: padrões de UI.
+- `../agents/orchestrator.md`: coordenação.
 - `../templates/adr.md.template`: decisão arquitetural.
 - `../templates/feature-spec.md.template`: especificação de produto.
 
