@@ -1,0 +1,37 @@
+# Regras globais
+
+## Qualidade e escopo
+
+- Prefira código claro, tipado e coeso; evite abstrações prematuras e arquivos excessivamente grandes.
+- Antes de criar estruturas, procure padrões e componentes existentes.
+- Faça mudanças pequenas, revisáveis e compatíveis com dados existentes.
+- Valide entradas na fronteira da API e normalize erros sem expor dados internos.
+- Atualize documentação quando comportamento, contratos ou decisões mudarem.
+
+## Segurança
+
+- Nunca exponha segredos no frontend, logs, exemplos, respostas de erro ou commits.
+- Nunca aceite tenant, role ou permissão do cliente sem validação do servidor.
+- Autorização é aplicada no backend em cada operação protegida; ocultar controles na interface não é controle de segurança.
+- Registre ações sensíveis de administração e mudanças de permissão.
+- Proteja dados pessoais e restrinja seu uso ao necessário.
+
+## Ferramentas
+
+- Use pnpm para dependências e pacotes.
+- Use `vp` para execução, build e checks somente nos comandos suportados pela versão configurada.
+- Não use npm ou Bun como gerenciador nem substitua Vite+ por outro orquestrador.
+- Consulte scripts existentes; não declare validação não executada.
+
+## Commits
+
+- Ao finalizar uma implementação, revise o diff, prepare um commit atômico e use Conventional Commits: `tipo(escopo): descrição` (por exemplo, `feat(agenda): adiciona consulta de disponibilidade`).
+- Escolha o tipo que representa a mudança (`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci` ou `chore`) e escreva uma descrição curta, clara e no imperativo.
+- Inspecione o estado do Git antes de stage e confira exatamente o conteúdo staged antes do commit. Preserve alterações preexistentes e não relacionadas; não inclua segredos.
+- Não faça commit se não houver repositório Git disponível ou se houver impedimento técnico; informe isso claramente.
+
+## Documentação e compatibilidade
+
+- Separe decisões definidas, propostas e pendentes.
+- Consulte documentação compatível com as versões escolhidas para bibliotecas, especialmente Better Auth, NestJS e Vite+.
+- Preserve regras de negócio úteis do sistema de referência; não copie dependências do Supabase sem avaliar a adaptação.

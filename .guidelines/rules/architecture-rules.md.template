@@ -1,0 +1,42 @@
+# Regras de arquitetura
+
+## Estrutura alvo
+
+```text
+apps/api       # NestJS: autenticação integrada, autorização, domínio, persistência, auditoria
+apps/admin     # painel privado do platform owner
+apps/web       # aplicação de negócio dos tenants
+apps/landing   # apresentação pública e entrada/contato
+packages/      # contratos, configuração ou UI compartilhados quando justificados
+```
+
+Esta é uma estrutura alvo, não uma afirmação sobre o estado atual. Ajuste apenas após inspecionar o repositório.
+
+## Direção das dependências
+
+- Aplicações podem depender de pacotes compartilhados estáveis.
+- `packages` não depende de `apps`.
+- `apps/admin`, `apps/web` e `apps/landing` não acessam o banco diretamente.
+- A API é a fronteira para regras de negócio, identidade e autorização.
+- Não compartilhar regras de negócio entre apps de forma que gere acoplamento indevido.
+
+## Multi-tenancy e banco
+
+- Usar PostgreSQL em schema compartilhado; entidades pertencentes a empresas carregam `tenant_id`.
+- Habilitar RLS em tabelas tenant-scoped e criar políticas explícitas de leitura/escrita.
+- A API valida identidade e associação ao tenant; nunca confiar em `tenant_id`, role ou permissões fornecidos pelo cliente.
+- Definir contexto de tenant por transação/conexão de forma segura com pooling e sem contexto residual.
+- Privilégios mínimos no banco. Credenciais capazes de ignorar RLS ficam restritas a operações de plataforma específicas, autorizadas e auditadas.
+- Consultas, exports, lotes e jobs respeitam tenant. Testes devem tentar acesso cruzado inclusive com IDs conhecidos.
+
+## Identidade e autorização
+
+- Better Auth é a solução de autenticação escolhida; integrar à API NestJS e PostgreSQL sem duplicação de fluxos.
+- Platform owner é distinto dos usuários de tenants; sem cadastro público ou autoelevação. Bootstrap protegido e sem credenciais versionadas.
+- Permissões com identificadores estáveis (ex.: `agenda.read`); role names não são a única regra de autorização.
+- API verifica permissão em toda operação protegida. UI apenas reflete autorização.
+- Alterações de role/permissão devem ter efeito previsível em sessões e caches e ser auditadas.
+
+## Evolução
+
+Migre por etapas. Antes de remover Supabase ou dados existentes, inventarie dependências, planeje migração, riscos e reversão. Documente decisões irreversíveis em ADR.

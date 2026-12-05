@@ -1,0 +1,43 @@
+# Workflow de desenvolvimento
+
+## 1. Entender
+
+- Leia contexto e regras pertinentes.
+- Inspecione código, scripts e estado real; não presuma que a arquitetura planejada existe.
+- Se usar o sistema antigo, consulte `../prof-flow-manager` apenas como referência; destino das mudanças é `../agenda-pro`.
+- Identifique impacto em tenancy, identidade, dados, API e interfaces.
+
+## 2. Delimitar
+
+- Descreva resultado esperado e critérios de aceite.
+- Para mudança estrutural, apresente arquitetura encontrada, diferença para o objetivo e etapas incrementais.
+- Liste decisões em aberto e riscos; não tome decisões irreversíveis sem base.
+- Crie especificação de feature quando o escopo exigir coordenação ou critérios persistentes.
+
+## 3. Projetar
+
+- Mantenha responsabilidades direcionadas entre apps e pacotes.
+- Para mudanças arquiteturais relevantes, registre ADR.
+- Para dados, considere migração versionada, RLS, contexto de tenant, rollback e testes cruzados.
+- Para auth, mantenha Better Auth integrado à API e diferencie platform owner dos usuários de tenants.
+
+## 4. Implementar
+
+- Faça uma etapa pequena por vez.
+- Valide entrada e autorização no servidor.
+- Não adicione segredos; forneça apenas exemplos sem valores sensíveis.
+- Atualize contratos e documentação que mudaram.
+
+## 5. Validar
+
+- Confirme comandos existentes e suportados pelo Vite+; use `vp` para execução/build/check e pnpm para pacotes.
+- Execute validações relevantes conforme solicitado e pelo fluxo do projeto; reporte exatamente o que foi executado.
+- Revise os checklists aplicáveis.
+
+## 6. Commitar e relatar
+
+- Inspecione `git status` e o diff; não misture alterações preexistentes ou fora da tarefa.
+- Faça stage apenas dos arquivos relacionados e confira o diff staged.
+- Crie um commit atômico no padrão Conventional Commits (`tipo(escopo): descrição`), com tipo adequado e descrição curta no imperativo.
+- Não inclua segredos. Se o diretório não tiver Git ou houver impedimento técnico, não simule o commit; explique a limitação.
+- Informe arquivos alterados, decisões, validações, hash/mensagem do commit e limitações restantes.

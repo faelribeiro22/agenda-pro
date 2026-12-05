@@ -1,0 +1,40 @@
+# ADR-NNN: [Título da decisão]
+
+- **Status:** Proposta | Aceita | Rejeitada | Substituída
+- **Data:** AAAA-MM-DD
+- **Responsáveis:** [pessoas/equipe]
+
+## Contexto
+
+[Problema, contexto do produto e restrições. Indique o que já existe e o que está planejado.]
+
+## Decisão
+
+[Decisão e limites de aplicação.]
+
+## Alternativas consideradas
+
+| Alternativa | Benefícios | Custos e riscos |
+|---|---|---|
+| [A] | [..] | [..] |
+| [B] | [..] | [..] |
+
+## Consequências
+
+### Positivas
+- [..]
+
+### Custos, riscos e mitigação
+- [..]
+
+## Segurança e tenancy
+
+[Impacto em identidade, isolamento, RLS, dados pessoais, auditoria e privilégios.]
+
+## Migração e reversão
+
+[Etapas, compatibilidade com dados existentes e plano de retorno, se aplicável.]
+
+## Referências
+
+- `.guidelines/context/project-context.md`

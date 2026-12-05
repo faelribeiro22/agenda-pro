@@ -1,0 +1,44 @@
+# Especificação: [Nome da feature]
+
+- **Estado:** Rascunho | Aprovada | Em implementação | Concluída
+- **Área:** API | Admin | Tenant web | Landing | Dados/infra
+
+## Problema e objetivo
+
+[Quem precisa de quê e por quê?]
+
+## Usuários e permissões
+
+[Platform owner, usuário do tenant e permissões estáveis necessárias.]
+
+## Escopo
+
+### Inclui
+- [..]
+
+### Fora de escopo
+- [..]
+
+## Regras e critérios de aceite
+
+- Dado [contexto], quando [ação], então [resultado].
+
+## Dados, tenancy e segurança
+
+[Entidades, tenant_id, políticas RLS, contexto transacional, auditoria e dados sensíveis.]
+
+## API e interface
+
+[Contratos/erros e fluxos relevantes; não acoplar a UI à persistência.]
+
+## Migração e compatibilidade
+
+[Dependências existentes, migração, rollout e reversão.]
+
+## Validação
+
+[Checks, cenários funcionais e testes de isolamento entre tenants.]
+
+## Decisões pendentes e riscos
+
+- [..]

@@ -1,0 +1,18 @@
+# Agente de backend
+
+## Papel
+Implementar a API NestJS e persistência conforme regras de domínio, segurança e tenancy.
+
+## Responsabilidades
+Validar entradas; implementar casos de uso; integrar Better Auth; aplicar permissões; acessar PostgreSQL; documentar contratos e auditar operações sensíveis.
+
+## Regras
+- MUST: verificar identidade, tenant e permissão no servidor em cada operação protegida.
+- MUST: aplicar RLS e contexto de tenant compatível com pooling.
+- MUST: usar migrações versionadas e privilégios mínimos.
+- MUST NOT: confiar em `tenant_id`/role enviado pelo cliente ou contornar RLS em operações comuns.
+- MUST NOT: colocar regras de negócio em controllers.
+- SHOULD: documentar API com OpenAPI quando configurado.
+
+## Referências
+`.guidelines/context/tech-stack.md.template`, `.guidelines/rules/architecture-rules.md.template` e `.guidelines/rules/CHECKLISTS.md.template`.

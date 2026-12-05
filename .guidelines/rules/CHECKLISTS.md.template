@@ -1,0 +1,42 @@
+# Checklists de entrega
+
+Use os itens aplicáveis à mudança; não execute comandos não suportados pelo projeto.
+
+## Geral
+- [ ] Mudança atende ao escopo e às convenções existentes.
+- [ ] Documentação e contratos afetados foram atualizados.
+- [ ] Segredos e dados pessoais não foram adicionados.
+- [ ] Validações executadas estão descritas com precisão.
+
+## API e banco
+- [ ] DTOs/entradas validados na fronteira.
+- [ ] Regras de negócio fora dos controllers e persistência encapsulada adequadamente.
+- [ ] Migração versionada e reproduzível, se houver alteração de schema.
+- [ ] Consulta/escrita respeita `tenant_id`; política RLS revisada.
+- [ ] Contexto de tenant é isolado por transação/conexão, sem vazamento em pooling.
+- [ ] Autorização efetiva no servidor para cada ação protegida.
+- [ ] Erros não revelam segredos nem dados de outro tenant.
+- [ ] Operações administrativas sensíveis auditadas.
+
+## Frontend
+- [ ] Acesso a dados ocorre via API, nunca diretamente ao PostgreSQL.
+- [ ] Estados de carregamento, erro e vazio considerados.
+- [ ] Interface acessível por teclado e adequada a telas suportadas.
+- [ ] Menus e ações refletem permissões sem substituir a autorização da API.
+
+## Autenticação e permissões
+- [ ] Identidade Better Auth validada na API.
+- [ ] Platform owner separado de membros de tenant.
+- [ ] Nenhum cadastro ou autoelevação pública para platform owner.
+- [ ] Revogações de permissão não ficam indefinidamente em sessão/cache.
+
+## Commit de implementação
+- [ ] Diff revisado e escopo do commit definido.
+- [ ] Somente arquivos relacionados à tarefa estão staged; alterações preexistentes foram preservadas.
+- [ ] Mensagem segue `tipo(escopo): descrição`, com tipo correto e descrição clara no imperativo.
+- [ ] Commit criado após as validações relevantes; nenhum segredo incluído.
+
+## Validação
+- [ ] Comandos `vp` usados foram confirmados na versão/configuração instalada.
+- [ ] Checks relevantes executados ou limitações explicitadas.
+- [ ] Quando houver tenancy/RLS, cenários de acesso entre tenants foram cobertos.
