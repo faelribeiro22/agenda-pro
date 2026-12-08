@@ -1,4 +1,9 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({ plugins: [react()], test: { environment: "jsdom" } });
+export default defineConfig({
+  plugins: [react()],
+  server: { port: 5173 },
+  preview: { port: 4173 },
+  test: { environment: "jsdom", exclude: [...configDefaults.exclude, "e2e/**"] },
+});

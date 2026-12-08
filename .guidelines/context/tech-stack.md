@@ -12,7 +12,7 @@ Este documento diferencia decisões já definidas de tecnologias ainda pendentes
 - Pacotes: pnpm.
 - Execução, build e validação: Vite+ (`vp`), versão 1.9.0 neste workspace.
 - Testes frontend: Vitest e Testing Library para unitários; Playwright para e2e.
-- Frontends: React com Vite para web; admin e landing são pontos de extensão documentados.
+- Frontends: React com Vite para `apps/web` e `apps/admin`; TanStack Start (SSR) para `apps/landing`. Os três estão implementados e validados (`vp check`, testes e builds).
 
 ## A decidir ou confirmar antes da implementação
 

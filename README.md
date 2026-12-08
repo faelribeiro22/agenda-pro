@@ -1,47 +1,64 @@
 # AgendaPro
 
-SaaS multi-tenant para gestão de agendas, começando por professores de idiomas. O produto está em fase inicial; este repositório contém documentação e diretrizes de desenvolvimento, não uma aplicação funcional.
+Monorepo (pnpm + Vite+ `vp`) de um SaaS multi-tenant de gestão de agendas.
 
-## Visão do produto
+## Aplicações
 
-O AgendaPro será composto por uma API NestJS, um painel privado para o proprietário da plataforma, uma aplicação para usuários de cada empresa cliente e um site público. O domínio inicial inclui perfis de professores, níveis e certificações, disponibilidade e agenda, busca por horários e listas de férias, licenças e afastamentos.
+| App            | Stack                             | Porta (dev) | Descrição                                                |
+| -------------- | --------------------------------- | ----------- | -------------------------------------------------------- |
+| `apps/api`     | NestJS + Drizzle ORM (PostgreSQL) | 3000        | Fronteira de regras de negócio, identidade e autorização |
+| `apps/admin`   | React + Vite                      | 5174        | Painel privado do platform owner                         |
+| `apps/web`     | React + Vite                      | 5173        | Aplicação dos usuários dos tenants                       |
+| `apps/landing` | TanStack Start (SSR)              | 3001        | Site público                                             |
 
-A solução deve permitir a evolução para empresas e segmentos diferentes. Usuários do tenant terão roles e permissões configuráveis. O proprietário da plataforma terá acesso separado para administrar tenants e configurações globais.
+| Pacote               | Descrição                                        |
+| -------------------- | ------------------------------------------------ |
+| `packages/contracts` | Tipos compartilhados (ex.: `TenantId`)           |
+| `packages/utils`     | Utilitários compartilhados (`@agenda-pro/utils`) |
 
-## Arquitetura pretendida
+## Setup
 
-- `apps/api`: API NestJS, regras de negócio, autorização, auditoria e acesso ao PostgreSQL.
-- `apps/admin`: administração privada da plataforma.
-- `apps/web`: aplicação dos usuários dos tenants.
-- `apps/landing`: site público.
-- `packages/`: contratos, configurações e componentes compartilhados somente quando houver benefício claro.
+```bash
+vp install
+```
 
-PostgreSQL será usado em schema compartilhado com `tenant_id` nos dados tenant-scoped e Row Level Security (RLS) como defesa adicional. Better Auth é a solução definida para autenticação. Estas decisões descrevem o destino arquitetural; confirme o estado real do código antes de considerar algo implementado.
+## Comandos
 
-## Ferramentas e convenções
+```bash
+# Tudo: formatação/lint/tipos + testes + builds de todos os pacotes
+vp run ready
 
-Use pnpm para gerenciar dependências e pacotes. Use Vite+ (`vp`) para os fluxos de execução, build e validação. Antes de definir comandos, inspecione a versão instalada e os scripts existentes. Não use npm ou Bun como gerenciador, nem substitua Vite+ por outro orquestrador.
+# Desenvolvimento: todas as apps em paralelo (api, landing, web, admin)
+vp run dev
 
-## Diretrizes
+# Por app, por exemplo:
+vp run @agenda-pro/web#dev
+vp run @agenda-pro/admin#build
+vp run @agenda-pro/api#dev
+```
 
-Leia [PROJECT_GUIDE.md](PROJECT_GUIDE.md) e o contexto em `.guidelines/context/project-context.md`. Regras detalhadas ficam em `.guidelines/`. Nunca coloque credenciais ou dados pessoais reais no repositório. Faça a migração do sistema Supabase de forma incremental, preservando regras de negócio úteis e documentando riscos e reversão.
+Individualmente, dentro de `apps/<app>` (ou via `vp run <app>#<script>`):
 
-## Commits
+- `dev` — servidor de desenvolvimento
+- `build` — build de produção
+- `test` — testes unitários (Vitest)
 
-Ao concluir uma implementação, revise o diff e registre as mudanças em um commit pequeno e focado, seguindo Conventional Commits (`tipo(escopo): descrição`, por exemplo `feat(agenda): adiciona consulta de disponibilidade`). Use um tipo adequado (`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`), descreva a mudança no imperativo e evite commits que misturem assuntos. Confira os arquivos staged antes de confirmar; não inclua segredos ou alterações preexistentes sem relação com a tarefa.
+## API: banco de dados
 
-## Monorepo inicial
+Copie `apps/api/.env.example` para `apps/api/.env` e ajuste `DATABASE_URL`. A API
+sobe sem banco (não conecta na inicialização); a conexão Drizzle é criada sob
+demanda. Migrações:
 
-O workspace usa pnpm para dependências e Vite+ (`vp`) para dev, build, checks e testes. A API NestJS está em `apps/api`; a primeira interface está em `apps/web`; `apps/admin` e `apps/landing` são pontos de extensão documentados. `packages/contracts` contém contratos neutros compartilháveis.
+```bash
+vp run @agenda-pro/api#db:generate   # gera SQL a partir de src/database/schema.ts
+vp run @agenda-pro/api#db:migrate    # aplica no PostgreSQL de DATABASE_URL
+```
 
-Drizzle ORM e Drizzle Kit estão definidos para persistência e migrações PostgreSQL na API. O schema ainda está vazio. Toda tabela tenant-scoped deverá implementar `tenant_id` e RLS, com contexto de tenant definido com segurança na transação antes de adicionar acesso real a dados.
+`GET /health` responde `{ "status": "ok", "service": "api" }` sem depender do banco.
 
-### Comandos
+## Notas
 
-- `pnpm install` instala o workspace.
-- `vp run web#dev` inicia a interface de tenants.
-- `vp run -r build` compila os pacotes com script de build.
-- `vp run web#test` executa os testes unitários da interface.
-- `vp run web#test:e2e` executa Playwright com o servidor Vite local.
-
-O Playwright pode precisar que os navegadores sejam instalados no ambiente de desenvolvimento antes da primeira execução.
+- Use `pnpm` para dependências e `vp` para executar scripts/builds/checks
+  (nunca `npm`/`yarn`). No Vite+, os binários `vite`/`vitest` do catálogo podem
+  não existir como executáveis locais: prefira os built-ins `vp dev` / `vp build`.
+- Contexto do produto e regras: veja `PROJECT_GUIDE.md` e `.guidelines/`.
