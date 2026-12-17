@@ -1,1 +1,2 @@
-export type TenantId = string;
+export * from "./permissions.js";
+export * from "./types.js";

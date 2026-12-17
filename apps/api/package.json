@@ -9,25 +9,36 @@
     "start": "vp exec node dist/main.js",
     "test": "vp exec vitest run",
     "db:generate": "vp exec drizzle-kit generate",
-    "db:migrate": "vp exec drizzle-kit migrate"
+    "db:migrate": "vp exec drizzle-kit migrate",
+    "db:seed": "vpx src/scripts/seed.ts",
+    "bootstrap:owner": "vpx src/scripts/bootstrap-owner.ts",
+    "db:rollback": "vpx src/scripts/rollback.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.0",
-    "@nestjs/config": "^4.0.2",
-    "@nestjs/core": "^11.0.0",
-    "@nestjs/platform-express": "^11.0.0",
+    "@agenda-pro/contracts": "catalog:",
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "@nestjs/swagger": "catalog:",
+    "@nestjs/throttler": "catalog:",
     "better-auth": "^1.2.0",
-    "drizzle-orm": "^0.44.0",
+    "drizzle-orm": "^0.45.4",
+    "express": "catalog:",
+    "nodemailer": "catalog:",
     "pg": "^8.16.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "zod": "catalog:"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
+    "@nestjs/cli": "^12.0.15",
+    "@types/express": "catalog:",
     "@types/node": "catalog:",
+    "@types/nodemailer": "catalog:",
     "@types/pg": "^8.15.0",
     "drizzle-kit": "^0.31.0",
-    "typescript": "^5.8.3",
+    "typescript": "^6.0.0",
     "vitest": "catalog:"
   }
 }

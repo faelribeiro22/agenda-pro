@@ -8,6 +8,20 @@
       "when": 1796739722135,
       "tag": "0000_loving_jocasta",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797428781940,
+      "tag": "0001_safe_skaar",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797428834986,
+      "tag": "0002_rls_tenant_isolation",
+      "breakpoints": true
     }
   ]
 }

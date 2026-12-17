@@ -13,13 +13,18 @@ Este documento diferencia decisões já definidas de tecnologias ainda pendentes
 - Execução, build e validação: Vite+ (`vp`), versão 1.9.0 neste workspace.
 - Testes frontend: Vitest e Testing Library para unitários; Playwright para e2e.
 - Frontends: React com Vite para `apps/web` e `apps/admin`; TanStack Start (SSR) para `apps/landing`. Os três estão implementados e validados (`vp check`, testes e builds).
+- Roteamento dos frontends: React Router DOM (`react-router-dom`) em `apps/web` e `apps/admin`.
+- Validação de entrada e contratos: Zod na API e `@agenda-pro/contracts` como pacote workspace compilado para tipos/permissões compartilhados.
+- Documentação da API: Swagger/OpenAPI via `@nestjs/swagger`.
+- E-mail transacional: Nodemailer (SMTP configurado por ambiente).
+- Seleção de tenant: baseada na sessão com hints opcionais `X-Tenant-Id`/`X-Tenant-Slug` validados contra vínculos ativos; contexto RLS por transação via `set_config(..., true)`. Ver `.guidelines/adr/ADR-002-resolucao-tenant-e-rls.md`.
 
 ## A decidir ou confirmar antes da implementação
 
 - Versões exatas de Node.js, pnpm e dependências; o lockfile fixa as resoluções deste workspace.
-- Bibliotecas de UI, roteamento, estado, validação e documentação OpenAPI.
-- Hospedagem, CI/CD, observabilidade, logging e gestão de segredos.
-- Estratégia de domínios/subdomínios e seleção de tenant.
+- Biblioteca de UI/design system definitiva (a Fase 0 usa CSS próprio simples).
+- Hospedagem, CI/CD, observabilidade, logging centralizado e gestão de segredos.
+- Estratégia de domínios/subdomínios próprios por tenant (a Fase 0 não depende de subdomínios).
 - Estratégia de migração de dados e funcionalidades do Supabase.
 
 Registre decisões relevantes em `.guidelines/templates/adr.md.template` preenchido como ADR no local definido pelo repositório quando essa estrutura existir.

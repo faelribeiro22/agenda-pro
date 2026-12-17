@@ -10,15 +10,17 @@
     "preview": "vp preview"
   },
   "dependencies": {
+    "@agenda-pro/contracts": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "react-router-dom": "catalog:"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.0",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.3.0",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
